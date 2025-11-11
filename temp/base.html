@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css" />
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+
+    .container {
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ui container container">
+    <div class="ui secondary menu">
+      <div class="item">
+        <h3>Welcome, {{ current_user.username }}</h3>
+      </div>
+      <div class="right menu">
+        <a href="/logout" class="ui button">Logout</a>
+
+        <form action="/delete_account" method="POST" style="margin-left:10px;"
+          onsubmit="return confirm('Are you sure? This will permanently delete your account and all todos!');">
+          <button class="ui red button" type="submit">Delete Account</button>
+        </form>
+      </div>
+
+    </div>
+
+    <h2 class="ui center aligned header">📝 Your To-Do List</h2>
+
+    <form class="ui form" action="/add" method="POST">
+      <div class="field">
+        <label>Todo Title</label>
+        <input type="text" name="title" placeholder="Enter a new task..." required />
+      </div>
+      <button class="ui blue button" type="submit">Add Task</button>
+    </form>
+
+    <div class="ui divider"></div>
+
+    {% if todo_list|length == 0 %}
+    <p>No todos yet. Add one above!</p>
+    {% endif %}
+
+    {% for todo in todo_list %}
+    <div class="ui segment {% if todo.complete %}green{% else %}grey{% endif %}">
+      <h3 class="ui header">{{ todo.title }}</h3>
+      {% if todo.complete %}
+      <span class="ui green label">Completed</span>
+      {% else %}
+      <span class="ui grey label">Not Complete</span>
+      {% endif %}
+      <div style="margin-top: 10px;">
+        <a class="ui blue mini button" href="/update/{{ todo.id }}">Toggle</a>
+        <a class="ui red mini button" href="/delete/{{ todo.id }}">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+
+</html>

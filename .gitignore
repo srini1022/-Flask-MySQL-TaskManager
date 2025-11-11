@@ -1,0 +1,27 @@
+# Ignore virtual environment folders
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables or secrets
+*.env
+
+# IDE or editor settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Database or backup files
+*.sqlite3
+*.db
+
+# Logs and temp files
+*.log
+*.tmp

@@ -1,0 +1,38 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Todo App</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+  <style>
+    body {
+      background: #f1f3f5;
+    }
+    .ui.container {
+      margin-top: 80px;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ui container">
+    <h2 class="ui center aligned header">🧾 Register</h2>
+    <form class="ui form" method="POST">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+      </div>
+      <button class="ui green button fluid" type="submit">Register</button>
+    </form>
+
+    <div class="ui message">
+      Already have an account? <a href="/login">Login</a>
+    </div>
+  </div>
+</body>
+</html>
